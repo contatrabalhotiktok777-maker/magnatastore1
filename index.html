@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagnataStore - Loja Oficial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #0f0f10;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #1a1b1e;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #2b2d31;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header h1 {
+            color: #00ff88;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #a0a0a0;
+        }
+
+        .header-admin {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .admin-badge {
+            background: #00ff88;
+            color: #1a1b1e;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .admin-badge:hover {
+            transform: scale(1.05);
+        }
+
+        .logout-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #cc0000;
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 150px auto 50px;
+            padding: 0 20px;
+        }
+
+        .auth-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #0f0f10;
+        }
+
+        .auth-container {
+            background: #1a1b1e;
+            border: 1px solid #2b2d31;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 420px;
+            width: 90%;
+        }
+
+        .auth-container h2 {
+            color: #00ff88;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .auth-container .subtitle {
+            text-align: center;
+            color: #a0a0a0;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+        }
+
+        .auth-container .form-group {
+            margin-bottom: 20px;
+        }
+
+        .auth-container .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #e0e0e0;
+        }
+
+        .auth-container .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: #2b2d31;
+            border: 1px solid #404040;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 1em;
+        }
+
+        .auth-container .form-group input:focus {
+            outline: none;
+            border-color: #00ff88;
+        }
+
+        .auth-container .btn-auth {
+            width: 100%;
+            padding: 12px;
+            background: #00ff88;
+            color: #1a1b1e;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .auth-container .btn-auth:hover {
+            background: #00cc66;
+            transform: scale(1.02);
+        }
+
+        .auth-error {
+            color: #ff4444;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .auth-success {
+            color: #00ff88;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .auth-toggle {
+            text-align: center;
+            margin-top: 20px;
+            color: #a0a0a0;
+        }
+
+        .auth-toggle a {
+            color: #00ff88;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .auth-toggle a:hover {
+            text-decoration: underline;
+        }
+
+        .categorias {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .categoria-btn {
+            background: #1a1b1e;
+            border: 1px solid #2b2d31;
+            color: #e0e0e0;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .categoria-btn:hover {
+            background: #2b2d31;
+            border-color: #00ff88;
+        }
+
+        .categoria-btn.ativo {
+            background: #00ff88;
+            color: #1a1b1e;
+            border-color: #00ff88;
+        }
+
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .produto-card {
+            background: #1a1b1e;
+            border: 1px solid #2b2d31;
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .produto-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff88;
+        }
+
+        .produto-titulo {
+            color: #00ff88;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #2b2d31;
+        }
+
+        .produto-descricao {
+            color: #a0a0a0;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            max-height: 150px;
+            overflow-y: auto;
+            white-space: pre-line;
+        }
+
+        .produto-preco {
+            font-size: 1.5em;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .produto-preco span {
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .produto-estoque {
+            color: #a0a0a0;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .produto-estoque .baixo {
+            color: #ff4444;
+        }
+
+        .produto-estoque .medio {
+            color: #ffaa44;
+        }
+
+        .produto-estoque .alto {
+            color: #00ff88;
+        }
+
+        .produto-id {
+            color: #666;
+            font-size: 0.8em;
+            margin-bottom: 5px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-comprar {
+            background: #00ff88;
+            color: #1a1b1e;
+        }
+
+        .btn-comprar:hover {
+            background: #00cc66;
+            transform: scale(1.02);
+        }
+
+        .btn-comprar:disabled {
+            background: #444;
+            cursor: not-allowed;
+        }
+
+        .btn-editar {
+            background: #ffaa44;
+            color: #1a1b1e;
+            margin-top: 10px;
+        }
+
+        .btn-editar:hover {
+            background: #ff9900;
+            transform: scale(1.02);
+        }
+
+        .btn-deletar {
+            background: #ff4444;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .btn-deletar:hover {
+            background: #cc0000;
+            transform: scale(1.02);
+        }
+
+        .btn-salvar {
+            background: #00ff88;
+            color: #1a1b1e;
+        }
+
+        .btn-salvar:hover {
+            background: #00cc66;
+            transform: scale(1.02);
+        }
+
+        .btn-cancelar {
+            background: #666;
+            color: white;
+        }
+
+        .btn-cancelar:hover {
+            background: #888;
+            transform: scale(1.02);
+        }
+
+        .btn-adicionar {
+            background: #00ff88;
+            color: #1a1b1e;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .btn-adicionar:hover {
+            background: #00cc66;
+            transform: scale(1.02);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #1a1b1e;
+            border: 1px solid #2b2d31;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #2b2d31;
+        }
+
+        .modal-header h2 {
+            color: #00ff88;
+        }
+
+        .fechar {
+            color: #a0a0a0;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .fechar:hover {
+            color: #ff4444;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #e0e0e0;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #2b2d31;
+            border: 1px solid #404040;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 1em;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #00ff88;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .qr-code {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .qr-code img {
+            max-width: 250px;
+            border-radius: 10px;
+            background: white;
+            padding: 10px;
+        }
+
+        .pix-code {
+            background: #2b2d31;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .pix-code p {
+            color: #a0a0a0;
+            margin-bottom: 10px;
+        }
+
+        .pix-code .codigo {
+            font-family: monospace;
+            font-size: 0.85em;
+            color: #00ff88;
+            word-break: break-all;
+        }
+
+        .copiar-btn {
+            background: #00ff88;
+            color: #1a1b1e;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .copiar-btn:hover {
+            background: #00cc66;
+        }
+
+        .carrinho-flutuante {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #00ff88;
+            color: #1a1b1e;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+
+        .carrinho-flutuante:hover {
+            transform: scale(1.1);
+        }
+
+        .carrinho-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4444;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .carrinho-item {
+            background: #2b2d31;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .carrinho-item h4 {
+            color: #00ff88;
+            margin-bottom: 5px;
+        }
+
+        .remover-item {
+            color: #ff4444;
+            cursor: pointer;
+            float: right;
+        }
+
+        .total-carrinho {
+            font-size: 1.3em;
+            margin: 20px 0;
+            padding-top: 20px;
+            border-top: 1px solid #2b2d31;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #2b2d31;
+            border-top-color: #00ff88;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .mensagem {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .mensagem-flutuante {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 3000;
+            max-width: 350px;
+        }
+
+        .mensagem.sucesso {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+        }
+
+        .mensagem.erro {
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .user-info {
+            color: #a0a0a0;
+            font-size: 0.9em;
+            margin-right: 15px;
+        }
+
+        .user-info span {
+            color: #00ff88;
+        }
+
+        .debug-info {
+            background: #1a1b1e;
+            border: 1px solid #ffaa44;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.8em;
+            color: #ffaa44;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .container {
+                margin-top: 120px;
+            }
+
+            .produtos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .header-admin {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Page -->
+    <div id="authPage" class="auth-page">
+        <div class="auth-container">
+            <h2 id="authTitle">🔐 Login</h2>
+            <p class="subtitle" id="authSubtitle">Entre na sua conta MagnataStore</p>
+            
+            <form id="authForm" onsubmit="return handleAuth(event)">
+                <div class="form-group" id="authNomeGroup" style="display:none;">
+                    <label>Nome</label>
+                    <input type="text" id="authNome" placeholder="Seu nome">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="authEmail" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="authSenha" placeholder="Digite sua senha" required minlength="6">
+                </div>
+                <div class="form-group" id="authConfirmGroup" style="display:none;">
+                    <label>Confirmar Senha</label>
+                    <input type="password" id="authConfirmSenha" placeholder="Confirme sua senha">
+                </div>
+                <button type="submit" class="btn-auth" id="authBtn">Entrar</button>
+                <div id="authError" class="auth-error">❌ Erro na autenticação!</div>
+                <div id="authSuccess" class="auth-success">✅ Conta criada com sucesso!</div>
+            </form>
+            
+            <div class="auth-toggle">
+                <span id="authToggleText">Não tem uma conta?</span>
+                <a id="authToggleLink" onclick="toggleAuth()">Cadastre-se</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Site -->
+    <div id="mainSite" style="display: none;">
+        <div class="header">
+            <div class="header-admin">
+                <div>
+                    <h1>🏪 MAGNATASTORE</h1>
+                    <p>A melhor loja para seus trampos!</p>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <span class="user-info">👤 <span id="userNameDisplay">Usuário</span></span>
+                    <span class="admin-badge" onclick="abrirPainelAdmin()" id="adminBadge" style="display:none;">👑 Admin</span>
+                    <button class="logout-btn" onclick="fazerLogout()">Sair</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="carrinho-flutuante" onclick="abrirModalCarrinho()">
+            🛒
+            <span class="carrinho-count" id="carrinhoCount">0</span>
+        </div>
+
+        <div class="container">
+            <div id="adminActions" class="admin-actions" style="display: none;">
+                <button class="btn-adicionar" onclick="abrirModalAdicionar()">➕ Adicionar Produto</button>
+            </div>
+
+            <div class="categorias">
+                <button class="categoria-btn ativo" onclick="filtrarCategoria('todos', event)">Todos</button>
+                <button class="categoria-btn" onclick="filtrarCategoria('viradas', event)">💰 Viradas</button>
+                <button class="categoria-btn" onclick="filtrarCategoria('cursos', event)">📚 Cursos</button>
+                <button class="categoria-btn" onclick="filtrarCategoria('cc', event)">💳 CCs</button>
+                <button class="categoria-btn" onclick="filtrarCategoria('consultaveis', event)">📄 Consultáveis</button>
+            </div>
+
+            <div class="produtos-grid" id="produtosGrid"></div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modalProduto" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitulo"></h2>
+                <span class="fechar" onclick="fecharModal()">&times;</span>
+            </div>
+            <div id="modalConteudo"></div>
+        </div>
+    </div>
+
+    <div id="modalCarrinho" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 Meu Carrinho</h2>
+                <span class="fechar" onclick="fecharModalCarrinho()">&times;</span>
+            </div>
+            <div id="carrinhoConteudo"></div>
+        </div>
+    </div>
+
+    <div id="modalPagamento" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>💰 Pagamento PIX</h2>
+                <span class="fechar" onclick="fecharModalPagamento()">&times;</span>
+            </div>
+            <div id="pagamentoConteudo"></div>
+        </div>
+    </div>
+
+    <div id="modalEditar" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="editarTitulo">✏️ Editar Produto</h2>
+                <span class="fechar" onclick="fecharModalEditar()">&times;</span>
+            </div>
+            <form id="formEditar" onsubmit="return salvarEdicao(event)">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="editTitulo" required>
+                </div>
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea id="editDescricao" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Preço (R$)</label>
+                        <input type="number" id="editPreco" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Estoque</label>
+                        <input type="number" id="editEstoque" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <select id="editCategoria" required>
+                        <option value="viradas">💰 Viradas</option>
+                        <option value="cursos">📚 Cursos</option>
+                        <option value="cc">💳 CCs</option>
+                        <option value="consultaveis">📄 Consultáveis</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-salvar">💾 Salvar</button>
+                    <button type="button" class="btn btn-cancelar" onclick="fecharModalEditar()">❌ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalAdicionar" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Adicionar Produto</h2>
+                <span class="fechar" onclick="fecharModalAdicionar()">&times;</span>
+            </div>
+            <form id="formAdicionar" onsubmit="return salvarNovoProduto(event)">
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="addTitulo" required>
+                </div>
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea id="addDescricao" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Preço (R$)</label>
+                        <input type="number" id="addPreco" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Estoque</label>
+                        <input type="number" id="addEstoque" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <select id="addCategoria" required>
+                        <option value="viradas">💰 Viradas</option>
+                        <option value="cursos">📚 Cursos</option>
+                        <option value="cc">💳 CCs</option>
+                        <option value="consultaveis">📄 Consultáveis</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="submit" class="btn btn-salvar">💾 Adicionar</button>
+                    <button type="button" class="btn btn-cancelar" onclick="fecharModalAdicionar()">❌ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ===== CONFIGURAÇÃO GLADEPAY =====
+        const GLADEPAY_API_KEY = "gp_22a8dfe370d4642194f656c5a36e7faa99c55b2b91c5b692";
+        const GLADEPAY_BASE_URL = "https://web-production-73dbd.up.railway.app/api/v1";
+        const CORS_PROXY = "https://cors-anywhere.herokuapp.com/";
+
+        // ===== SISTEMA DE AUTENTICAÇÃO =====
+        const ADMIN_EMAIL = "magnatastory00@gmail.com";
+        const ADMIN_SENHA = "gabriel201128";
+
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('magnata_users')) || {};
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem('magnata_users', JSON.stringify(users));
+        }
+
+        function getCurrentUser() {
+            return JSON.parse(localStorage.getItem('magnata_current_user')) || null;
+        }
+
+        function setCurrentUser(user) {
+            localStorage.setItem('magnata_current_user', JSON.stringify(user));
+        }
+
+        function clearCurrentUser() {
+            localStorage.removeItem('magnata_current_user');
+        }
+
+        // ===== AUTH =====
+        let isLoginMode = true;
+
+        function toggleAuth() {
+            isLoginMode = !isLoginMode;
+            document.getElementById('authTitle').textContent = isLoginMode ? '🔐 Login' : '📝 Criar Conta';
+            document.getElementById('authSubtitle').textContent = isLoginMode ? 'Entre na sua conta MagnataStore' : 'Cadastre-se na MagnataStore';
+            document.getElementById('authBtn').textContent = isLoginMode ? 'Entrar' : 'Cadastrar';
+            document.getElementById('authToggleText').textContent = isLoginMode ? 'Não tem uma conta?' : 'Já tem uma conta?';
+            document.getElementById('authToggleLink').textContent = isLoginMode ? 'Cadastre-se' : 'Faça login';
+            document.getElementById('authNomeGroup').style.display = isLoginMode ? 'none' : 'block';
+            document.getElementById('authConfirmGroup').style.display = isLoginMode ? 'none' : 'block';
+            document.getElementById('authNome').required = !isLoginMode;
+            document.getElementById('authConfirmSenha').required = !isLoginMode;
+            document.getElementById('authError').style.display = 'none';
+            document.getElementById('authSuccess').style.display = 'none';
+        }
+
+        function handleAuth(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('authEmail').value.trim();
+            const senha = document.getElementById('authSenha').value;
+            const errorDiv = document.getElementById('authError');
+            const successDiv = document.getElementById('authSuccess');
+
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+
+            if (isLoginMode) {
+                const users = getUsers();
+                
+                if (email === ADMIN_EMAIL && senha === ADMIN_SENHA) {
+                    setCurrentUser({ email: ADMIN_EMAIL, name: 'Administrador', isAdmin: true });
+                    entrarNoSite('Administrador', true);
+                    return false;
+                }
+
+                if (users[email] && users[email].senha === senha) {
+                    setCurrentUser({ email: email, name: users[email].nome, isAdmin: false });
+                    entrarNoSite(users[email].nome, false);
+                    return false;
+                }
+
+                errorDiv.textContent = '❌ Email ou senha incorretos!';
+                errorDiv.style.display = 'block';
+                return false;
+
+            } else {
+                const nome = document.getElementById('authNome').value.trim();
+                const confirmSenha = document.getElementById('authConfirmSenha').value;
+                const users = getUsers();
+
+                if (!nome) {
+                    errorDiv.textContent = '❌ Por favor, preencha seu nome!';
+                    errorDiv.style.display = 'block';
+                    return false;
+                }
+
+                if (senha !== confirmSenha) {
+                    errorDiv.textContent = '❌ As senhas não coincidem!';
+                    errorDiv.style.display = 'block';
+                    return false;
+                }
+
+                if (senha.length < 6) {
+                    errorDiv.textContent = '❌ A senha deve ter pelo menos 6 caracteres!';
+                    errorDiv.style.display = 'block';
+                    return false;
+                }
+
+                if (users[email]) {
+                    errorDiv.textContent = '❌ Este email já está cadastrado!';
+                    errorDiv.style.display = 'block';
+                    return false;
+                }
+
+                users[email] = { nome, senha, criadoEm: new Date().toISOString() };
+                saveUsers(users);
+
+                successDiv.textContent = '✅ Conta criada com sucesso! Faça login.';
+                successDiv.style.display = 'block';
+
+                document.getElementById('authNome').value = '';
+                document.getElementById('authConfirmSenha').value = '';
+                document.getElementById('authSenha').value = '';
+                
+                setTimeout(() => {
+                    if (!isLoginMode) toggleAuth();
+                }, 2000);
+
+                return false;
+            }
+        }
+
+        function entrarNoSite(nome, isAdmin) {
+            document.getElementById('authPage').style.display = 'none';
+            document.getElementById('mainSite').style.display = 'block';
+            document.getElementById('userNameDisplay').textContent = nome;
+            
+            if (isAdmin) {
+                document.getElementById('adminBadge').style.display = 'inline-block';
+                document.getElementById('adminActions').style.display = 'flex';
+            } else {
+                document.getElementById('adminBadge').style.display = 'none';
+                document.getElementById('adminActions').style.display = 'none';
+            }
+            
+            mostrarProdutos();
+            atualizarCarrinhoCount();
+            mostrarMensagem(`✅ Bem-vindo(a), ${nome}!`, 'sucesso');
+        }
+
+        function fazerLogout() {
+            clearCurrentUser();
+            document.getElementById('mainSite').style.display = 'none';
+            document.getElementById('authPage').style.display = 'flex';
+            mostrarMensagem('🔓 Logout realizado com sucesso!', 'sucesso');
+        }
+
+        function verificarAuth() {
+            const user = getCurrentUser();
+            if (user) {
+                entrarNoSite(user.name, user.isAdmin || false);
+            } else {
+                document.getElementById('authPage').style.display = 'flex';
+                document.getElementById('mainSite').style.display = 'none';
+            }
+        }
+
+        // ===== PRODUTOS =====
+        let produtos = JSON.parse(localStorage.getItem('produtos')) || {
+            1: {
+                titulo: "💰 • VIRADA DE SALDO 1K — MAGNATASTORE",
+                preco: 60.00,
+                estoque: 10,
+                descricao: "✅ • A virada é feita assim como especificado no canal de FAQS & EXPLICAÇÃO da MagnataStore.\n\n👨🏻‍💼 • De uma consul de 1K é possível extrair de R$700,00 a R$800,00 REAIS NUNCA o valor total, senão acaba tendo bloqueio preventivo e não será mais possível utilizar a consul.",
+                categoria: "viradas"
+            },
+            2: {
+                titulo: "💰 • VIRADA DE SALDO 1.5K — MAGNATASTORE",
+                preco: 90.00,
+                estoque: 8,
+                descricao: "✅ • A virada é feita assim como especificado no canal de FAQS & EXPLICAÇÃO da MagnataStore.\n\n👨🏻‍💼 • De uma consul de 1.5K é possível extrair de R$1.100,00 a R$1.200,00 REAIS NUNCA o valor total, senão acaba tendo bloqueio preventivo.",
+                categoria: "viradas"
+            },
+            3: {
+                titulo: "💰 • VIRADA DE SALDO 2K — MAGNATASTORE",
+                preco: 120.00,
+                estoque: 6,
+                descricao: "✅ • A virada é feita assim como especificado no canal de FAQS & EXPLICAÇÃO da MagnataStore.\n\n👨🏻‍💼 • De uma consul de 2K é possível extrair de R$1.500,00 a R$1.600,00 REAIS NUNCA o valor total.",
+                categoria: "viradas"
+            },
+            4: {
+                titulo: "💰 • VIRADA DE SALDO 2.5K — MAGNATASTORE",
+                preco: 150.00,
+                estoque: 4,
+                descricao: "✅ • A virada é feita assim como especificado no canal de FAQS & EXPLICAÇÃO da MagnataStore.\n\n👨🏻‍💼 • De uma consul de 2.5K é possível extrair de R$1.900,00 a R$2.000,00 REAIS.",
+                categoria: "viradas"
+            },
+            5: {
+                titulo: "💰 • VIRADA DE SALDO 3K — MAGNATASTORE",
+                preco: 180.00,
+                estoque: 2,
+                descricao: "✅ • A virada é feita assim como especificado no canal de FAQS & EXPLICAÇÃO da MagnataStore.\n\n👨🏻‍💼 • De uma consul de 3K é possível extrair de R$2.300,00 a R$2.400,00 REAIS.",
+                categoria: "viradas"
+            },
+            6: {
+                titulo: "📚 • CURSO DO 7 ATUALIZADO 2026",
+                preco: 75.00,
+                estoque: 2,
+                descricao: "CURSO EXCLUSIVO DA MAGNATASTORE PARA INICIANTES OU ATÉ MESMO PRA QUEM JÁ ESTÁ HÁ UM TEMPO NO 7\n\n🎯 CONTEÚDOS INCLUSOS:\n• COMO SÃO ADQUIRIDAS INFOCO\n• O QUE SÃO BINS\n• COMO FAZER APROVAÇÃO DE COMPRAS\n• CONSULTAR DADOS DA INFO\n• +8 MÓDULOS INTERESSANTES",
+                categoria: "cursos"
+            },
+            7: {
+                titulo: "💸 • REEMBOLSO PIX — MAGNATASTORE",
+                preco: 114.90,
+                estoque: 3,
+                descricao: "OBTENHA REEMBOLSO PELO MED\n\n✅ COM ESSE MÉTODO SERÁ POSSÍVEL RECEBER O REEMBOLSO VIA SISTEMA DE MED DO BANCO CENTRAL\n✅ MÉTODO NOVO, TESTADO E COMPROVADO!!",
+                categoria: "cursos"
+            },
+            8: {
+                titulo: "💀 • SISTEMA DE ÓBITO | CADSUS",
+                preco: 114.90,
+                estoque: 3,
+                descricao: "SISTEMA DE ÓBITO | CADSUS\n\n💀 TOMOU LOTTER DE UM RATO? COM ESSE TRAMPO NÓS COLOCAMOS O GOLPISTA EM ÓBITO VIA SISTEMA CADSUS\n💀 EM ÓBITO ELE TERÁ TODAS SUAS CONTAS BANCARIAS CANCELADAS!!",
+                categoria: "cursos"
+            },
+            9: {
+                titulo: "🎮 • ESQUEMA DIMAS FREE FIRE 2026",
+                preco: 20.00,
+                estoque: 100,
+                descricao: "ESQUEMA DIMAS FF 2026\n\n🎮 COM ESSE MÉTODO VOCÊ SEGUIRÁ O PASSO A PASSO PARA OBTER DIAMANTES ILIMITADOS NO FREE FIRE！\n🎮 METODO NOVO, TESTADO E EXCLUSIVO",
+                categoria: "cursos"
+            },
+            10: {
+                titulo: "🏥 • ATESTADO MÉDICO EDITÁVEL",
+                preco: 19.90,
+                estoque: 3,
+                descricao: "ATESTADO MÉDICO EDITÁVEL\n\n🏥 COM ESSE ATESTADO MÉDICO VOCÊ PODERÁ FALTAR A ESCOLA, TRABALHO\n🏥 EDITÁVEL: VOCÊ PODE ALTERAR DATAS, NOMES E INFORMAÇÕES",
+                categoria: "cursos"
+            },
+            11: {
+                titulo: "💳 • CC Standard",
+                preco: 30.00,
+                estoque: 10,
+                descricao: "✅ Garantia de live e débito\n✅ Garantia de no mínimo 100 de saldo\n⏱️ Tempo de trocas 5 minutos",
+                categoria: "cc"
+            },
+            12: {
+                titulo: "💳 • CC Gold",
+                preco: 50.00,
+                estoque: 7,
+                descricao: "✅ Garantia de live e débito\n✅ Garantia de no mínimo 100 de saldo\n⏱️ Tempo de trocas 5 minutos",
+                categoria: "cc"
+            },
+            13: {
+                titulo: "💳 • CC Platinum",
+                preco: 50.00,
+                estoque: 9,
+                descricao: "✅ Garantia de live e débito\n✅ Garantia de no mínimo 100 de saldo\n⏱️ Tempo de trocas 5 minutos",
+                categoria: "cc"
+            },
+            14: {
+                titulo: "💳 • CC Black",
+                preco: 80.00,
+                estoque: 11,
+                descricao: "✅ Garantia de live e débito\n✅ Garantia de no mínimo 100 de saldo\n⏱️ Tempo de trocas 5 minutos",
+                categoria: "cc"
+            },
+            15: {
+                titulo: "📄 • CONSULTAVEL 600 DE LIMITE",
+                preco: 74.90,
+                estoque: 1,
+                descricao: "💳 CONSULTAVEL COM 600 DE LIMITE MASCULINA.\n🔥 PRONTA PRA QUALQUER TRAMPO\n💰 CONSULTAVEL PERFEITA PARA VIRADAS DE SALDO OU COMPRAS EM SITES!",
+                categoria: "consultaveis"
+            },
+            16: {
+                titulo: "📄 • CONSULTAVEL 1.5K DE LIMITE",
+                preco: 100.00,
+                estoque: 1,
+                descricao: "💳 CONSULTAVEL COM 1.5K DE LIMITE MASCULINA.\n🔥 PRONTA PRA QUALQUER TRAMPO\n💰 CONSULTAVEL PERFEITA PARA VIRADAS DE SALDO OU COMPRAS EM SITES!",
+                categoria: "consultaveis"
+            }
+        };
+
+        function salvarProdutos() {
+            localStorage.setItem('produtos', JSON.stringify(produtos));
+        }
+
+        // ===== CARRINHO =====
+        let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+        let categoriaAtual = 'todos';
+
+        function atualizarCarrinhoCount() {
+            const count = carrinho.reduce((total, item) => total + item.quantidade, 0);
+            document.getElementById('carrinhoCount').textContent = count;
+        }
+
+        function adicionarAoCarrinho(produtoId) {
+            const produto = produtos[produtoId];
+            
+            if (produto.estoque <= 0) {
+                alert('Produto sem estoque!');
+                return;
+            }
+
+            const itemExistente = carrinho.find(item => item.id === produtoId);
+            
+            if (itemExistente) {
+                itemExistente.quantidade += 1;
+            } else {
+                carrinho.push({
+                    id: produtoId,
+                    titulo: produto.titulo,
+                    preco: produto.preco,
+                    quantidade: 1
+                });
+            }
+
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            atualizarCarrinhoCount();
+            mostrarMensagem('✅ Produto adicionado ao carrinho!', 'sucesso');
+        }
+
+        function removerDoCarrinho(produtoId) {
+            carrinho = carrinho.filter(item => item.id !== produtoId);
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            atualizarCarrinhoCount();
+            mostrarCarrinho();
+        }
+
+        function calcularTotal() {
+            return carrinho.reduce((total, item) => total + (item.preco * item.quantidade), 0);
+        }
+
+        // ===== PAGAMENTO GLADEPAY =====
+        async function gerarPix() {
+            if (carrinho.length === 0) {
+                alert('Carrinho vazio!');
+                return;
+            }
+
+            const total = calcularTotal();
+            
+            if (total < 5) {
+                alert('Valor mínimo para pagamento é R$ 5,00');
+                return;
+            }
+            if (total > 1000) {
+                alert('Valor máximo para pagamento é R$ 1.000,00');
+                return;
+            }
+
+            const cliente = {
+                name: document.getElementById('clienteNome')?.value || "Cliente Site",
+                email: document.getElementById('clienteEmail')?.value || "cliente@email.com",
+                phone: document.getElementById('clienteTelefone')?.value || "11999999999",
+                document: document.getElementById('clienteCPF')?.value || "12345678909"
+            };
+
+            document.getElementById('pagamentoConteudo').innerHTML = `<div class="loading"></div>`;
+            abrirModalPagamento();
+
+            try {
+                const clientReference = `MAGNA-${Date.now()}`;
+                
+                // Tenta primeiro sem proxy
+                let response = await fetch(`${GLADEPAY_BASE_URL}/pix/create`, {
+                    method: 'POST',
+                    headers: {
+                        'X-API-Key': GLADEPAY_API_KEY,
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        amount: total,
+                        clientReference: clientReference
+                    })
+                });
+
+                // Se falhar por CORS, tenta com proxy
+                if (!response.ok && response.status === 0) {
+                    response = await fetch(`${CORS_PROXY}${GLADEPAY_BASE_URL}/pix/create`, {
+                        method: 'POST',
+                        headers: {
+                            'X-API-Key': GLADEPAY_API_KEY,
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            amount: total,
+                            clientReference: clientReference
+                        })
+                    });
+                }
+
+                if (!response.ok) {
+                    let errorMsg = `Erro ${response.status}`;
+                    try {
+                        const errorData = await response.json();
+                        errorMsg = errorData.message || errorData.error || JSON.stringify(errorData);
+                    } catch (e) {
+                        errorMsg = await response.text() || errorMsg;
+                    }
+                    throw new Error(errorMsg);
+                }
+
+                const data = await response.json();
+                
+                const qrCodeText = data.qrCodeText || data.qr_code || data.pixCopiaECola || '';
+                const qrCodeUrl = data.qrCodeUrl || data.qr_code_url || '';
+                const transactionId = data.id || data.transactionId || clientReference;
+                const status = data.status || 'PENDING';
+
+                if (!qrCodeText) {
+                    throw new Error('Resposta da API não contém QR Code: ' + JSON.stringify(data));
+                }
+
+                let qrImageHtml = '';
+                if (qrCodeUrl) {
+                    qrImageHtml = `<img src="${qrCodeUrl}" alt="QR Code PIX" style="max-width:250px;">`;
+                } else if (qrCodeText) {
+                    qrImageHtml = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(qrCodeText)}" alt="QR Code PIX">`;
+                }
+
+                document.getElementById('pagamentoConteudo').innerHTML = `
+                    <div class="qr-code">${qrImageHtml}</div>
+                    
+                    <div class="pix-code">
+                        <p>📋 Código PIX (Copiar e Colar):</p>
+                        <div class="codigo" id="codigoPix">${qrCodeText}</div>
+                        <button class="copiar-btn" onclick="copiarPix()">📋 Copiar Código</button>
+                    </div>
+                    
+                    <div class="mensagem sucesso">
+                        ✅ Pagamento gerado com sucesso!<br>
+                        Transação: ${transactionId}<br>
+                        Status: ${status}
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+                        <button class="btn btn-comprar" onclick="verificarPagamento('${transactionId}')" style="flex:1;">
+                            🔄 Verificar Pagamento
+                        </button>
+                        <button class="btn btn-cancelar" onclick="fecharModalPagamento()" style="flex:1;">
+                            ❌ Fechar
+                        </button>
+                    </div>
+                    
+                    <div class="debug-info">
+                        🔍 Resposta da API:\n${JSON.stringify(data, null, 2)}
+                    </div>
+                `;
+
+            } catch (error) {
+                console.error('Erro detalhado:', error);
+                document.getElementById('pagamentoConteudo').innerHTML = `
+                    <div class="mensagem erro">
+                        ❌ Erro ao gerar PIX: ${error.message}
+                    </div>
+                    <div class="debug-info">
+                        🔍 Detalhes: ${error.stack || 'Sem stack trace'}\n
+                        URL: ${GLADEPAY_BASE_URL}/pix/create\n
+                        Proxy: ${CORS_PROXY}
+                    </div>
+                    <button class="btn btn-comprar" onclick="gerarPix()" style="margin-top:10px;">
+                        🔄 Tentar Novamente
+                    </button>
+                    <button class="btn btn-cancelar" onclick="fecharModalPagamento()" style="margin-top:10px;">
+                        ❌ Fechar
+                    </button>
+                `;
+            }
+        }
+
+        async function verificarPagamento(transactionId) {
+            try {
+                document.getElementById('pagamentoConteudo').innerHTML += `
+                    <div class="loading" style="padding:20px;">Verificando...</div>
+                `;
+
+                let response = await fetch(`${GLADEPAY_BASE_URL}/transaction/${transactionId}`, {
+                    method: 'GET',
+                    headers: {
+                        'X-API-Key': GLADEPAY_API_KEY,
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (!response.ok && response.status === 0) {
+                    response = await fetch(`${CORS_PROXY}${GLADEPAY_BASE_URL}/transaction/${transactionId}`, {
+                        method: 'GET',
+                        headers: {
+                            'X-API-Key': GLADEPAY_API_KEY,
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        }
+                    });
+                }
+
+                if (!response.ok) {
+                    throw new Error(`Erro ${response.status} ao consultar transação`);
+                }
+
+                const data = await response.json();
+
+                let mensagem = '';
+                let cor = '';
+
+                const status = (data.status || '').toUpperCase();
+
+                if (status === 'COMPLETED' || status === 'PAID' || status === 'APPROVED' || status === 'CONFIRMED') {
+                    mensagem = '✅ Pagamento CONFIRMADO! Seu produto será entregue em instantes.';
+                    cor = 'sucesso';
+                    carrinho = [];
+                    localStorage.setItem('carrinho', JSON.stringify(carrinho));
+                    atualizarCarrinhoCount();
+                } else if (status === 'PENDING' || status === 'WAITING') {
+                    mensagem = '⏳ Pagamento PENDENTE. Aguarde a confirmação.';
+                    cor = '';
+                } else if (status === 'EXPIRED' || status === 'CANCELED' || status === 'CANCELLED') {
+                    mensagem = '⏰ Pagamento EXPIRADO. Gere um novo.';
+                    cor = 'erro';
+                } else {
+                    mensagem = `Status: ${status || 'desconhecido'}`;
+                    cor = '';
+                }
+
+                const loadingEl = document.querySelector('#pagamentoConteudo .loading');
+                if (loadingEl) loadingEl.remove();
+
+                document.getElementById('pagamentoConteudo').innerHTML += `
+                    <div class="mensagem ${cor}">${mensagem}</div>
+                    <div class="debug-info">
+                        🔍 Resposta da API:\n${JSON.stringify(data, null, 2)}
+                    </div>
+                    ${cor === 'sucesso' ? `<button class="btn btn-cancelar" onclick="fecharModalPagamento()" style="margin-top:10px;">✅ Fechar</button>` : ''}
+                    ${cor !== 'sucesso' ? `<button class="btn btn-comprar" onclick="verificarPagamento('${transactionId}')" style="margin-top:10px;">🔄 Verificar Novamente</button>` : ''}
+                `;
+
+            } catch (error) {
+                console.error('Erro ao verificar:', error);
+                const loadingEl = document.querySelector('#pagamentoConteudo .loading');
+                if (loadingEl) loadingEl.remove();
+                
+                document.getElementById('pagamentoConteudo').innerHTML += `
+                    <div class="mensagem erro">
+                        ❌ Erro ao verificar pagamento: ${error.message}
+                    </div>
+                    <button class="btn btn-comprar" onclick="verificarPagamento('${transactionId}')" style="margin-top:10px;">
+                        🔄 Tentar Novamente
+                    </button>
+                `;
+            }
+        }
+
+        function copiarPix() {
+            const codigo = document.getElementById('codigoPix');
+            if (!codigo) return;
+            
+            const texto = codigo.textContent;
+            navigator.clipboard.writeText(texto).then(() => {
+                mostrarMensagem('📋 Código PIX copiado!', 'sucesso');
+            }).catch(() => {
+                const textArea = document.createElement('textarea');
+                textArea.value = texto;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                mostrarMensagem('📋 Código PIX copiado!', 'sucesso');
+            });
+        }
+
+        // ===== INTERFACE =====
+        function mostrarProdutos() {
+            const grid = document.getElementById('produtosGrid');
+            grid.innerHTML = '';
+
+            const user = getCurrentUser();
+            const isAdmin = user && user.isAdmin;
+
+            Object.entries(produtos).forEach(([id, produto]) => {
+                if (categoriaAtual !== 'todos' && produto.categoria !== categoriaAtual) {
+                    return;
+                }
+
+                const estoqueClass = produto.estoque <= 1 ? 'baixo' : produto.estoque <= 3 ? 'medio' : 'alto';
+                
+                const card = document.createElement('div');
+                card.className = 'produto-card';
+                let html = `
+                    <div class="produto-id">ID: #${id}</div>
+                    <div class="produto-titulo">${produto.titulo}</div>
+                    <div class="produto-descricao">${produto.descricao.substring(0, 150)}${produto.descricao.length > 150 ? '...' : ''}</div>
+                    <div class="produto-preco">Por <span>R$ ${produto.preco.toFixed(2)}</span></div>
+                    <div class="produto-estoque">📦 Estoque: <span class="${estoqueClass}">${produto.estoque}</span></div>
+                    <button class="btn btn-comprar" onclick="adicionarAoCarrinho(${id})" ${produto.estoque <= 0 ? 'disabled' : ''}>
+                        ${produto.estoque <= 0 ? '❌ Esgotado' : '🛒 Adicionar ao Carrinho'}
+                    </button>
+                `;
+
+                if (isAdmin) {
+                    html += `
+                        <button class="btn btn-editar" onclick="abrirModalEditar(${id})">✏️ Editar</button>
+                        <button class="btn btn-deletar" onclick="deletarProduto(${id})">🗑️ Deletar</button>
+                    `;
+                }
+
+                card.innerHTML = html;
+                grid.appendChild(card);
+            });
+        }
+
+        function filtrarCategoria(categoria, event) {
+            categoriaAtual = categoria;
+            
+            document.querySelectorAll('.categoria-btn').forEach(btn => {
+                btn.classList.remove('ativo');
+            });
+            
+            if (event && event.target) {
+                event.target.classList.add('ativo');
+            }
+            
+            mostrarProdutos();
+        }
+
+        function mostrarCarrinho() {
+            const conteudo = document.getElementById('carrinhoConteudo');
+            
+            if (carrinho.length === 0) {
+                conteudo.innerHTML = '<p style="text-align: center; padding: 50px;">🛒 Carrinho vazio</p>';
+                return;
+            }
+
+            let html = '';
+            carrinho.forEach(item => {
+                html += `
+                    <div class="carrinho-item">
+                        <span class="remover-item" onclick="removerDoCarrinho(${item.id})">✖️</span>
+                        <h4>${item.titulo}</h4>
+                        <p>Quantidade: ${item.quantidade}</p>
+                        <p>Preço: R$ ${(item.preco * item.quantidade).toFixed(2)}</p>
+                    </div>
+                `;
+            });
+
+            const total = calcularTotal();
+            html += `
+                <div class="total-carrinho">
+                    <strong>Total: R$ ${total.toFixed(2)}</strong>
+                </div>
+                
+                <form id="formCliente">
+                    <div class="form-group">
+                        <label>Nome Completo:</label>
+                        <input type="text" id="clienteNome" placeholder="Seu nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="clienteEmail" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone:</label>
+                        <input type="tel" id="clienteTelefone" placeholder="(11) 99999-9999" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CPF:</label>
+                        <input type="text" id="clienteCPF" placeholder="123.456.789-09" required>
+                    </div>
+                </form>
+                
+                <button class="btn btn-comprar" onclick="gerarPix()">
+                    💰 Gerar PIX
+                </button>
+            `;
+
+            conteudo.innerHTML = html;
+        }
+
+        function mostrarMensagem(texto, tipo) {
+            const mensagem = document.createElement('div');
+            mensagem.className = `mensagem ${tipo} mensagem-flutuante`;
+            mensagem.textContent = texto;
+            document.body.appendChild(mensagem);
+            
+            setTimeout(() => {
+                mensagem.remove();
+            }, 4000);
+        }
+
+        // ===== MODAIS =====
+        function abrirModalProduto(id) {
+            const produto = produtos[id];
+            document.getElementById('modalTitulo').textContent = produto.titulo;
+            
+            const estoqueClass = produto.estoque <= 1 ? 'baixo' : produto.estoque <= 3 ? 'medio' : 'alto';
+            
+            document.getElementById('modalConteudo').innerHTML = `
+                <div style="white-space: pre-line; margin-bottom: 20px;">${produto.descricao}</div>
+                <div class="produto-preco">Por <span>R$ ${produto.preco.toFixed(2)}</span></div>
+                <div class="produto-estoque">📦 Estoque: <span class="${estoqueClass}">${produto.estoque}</span></div>
+                <button class="btn btn-comprar" onclick="adicionarAoCarrinho(${id})" ${produto.estoque <= 0 ? 'disabled' : ''}>
+                    ${produto.estoque <= 0 ? '❌ Esgotado' : '🛒 Adicionar ao Carrinho'}
+                </button>
+            `;
+            
+            document.getElementById('modalProduto').style.display = 'flex';
+        }
+
+        function abrirModalCarrinho() {
+            mostrarCarrinho();
+            document.getElementById('modalCarrinho').style.display = 'flex';
+        }
+
+        function abrirModalPagamento() {
+            document.getElementById('modalPagamento').style.display = 'flex';
+        }
+
+        function fecharModal() {
+            document.getElementById('modalProduto').style.display = 'none';
+        }
+
+        function fecharModalCarrinho() {
+            document.getElementById('modalCarrinho').style.display = 'none';
+        }
+
+        function fecharModalPagamento() {
+            document.getElementById('modalPagamento').style.display = 'none';
+        }
+
+        // ===== ADMIN =====
+        function abrirPainelAdmin() {
+            document.querySelector('.container').scrollIntoView({ behavior: 'smooth' });
+            mostrarMensagem('👑 Painel Admin ativado!', 'sucesso');
+        }
+
+        function abrirModalEditar(id) {
+            const produto = produtos[id];
+            document.getElementById('editId').value = id;
+            document.getElementById('editTitulo').value = produto.titulo;
+            document.getElementById('editDescricao').value = produto.descricao;
+            document.getElementById('editPreco').value = produto.preco;
+            document.getElementById('editEstoque').value = produto.estoque;
+            document.getElementById('editCategoria').value = produto.categoria;
+            document.getElementById('editarTitulo').textContent = `✏️ Editando: ${produto.titulo.substring(0, 30)}...`;
+            document.getElementById('modalEditar').style.display = 'flex';
+        }
+
+        function fecharModalEditar() {
+            document.getElementById('modalEditar').style.display = 'none';
+        }
+
+        function salvarEdicao(event) {
+            event.preventDefault();
+            const id = parseInt(document.getElementById('editId').value);
+            
+            produtos[id] = {
+                titulo: document.getElementById('editTitulo').value,
+                descricao: document.getElementById('editDescricao').value,
+                preco: parseFloat(document.getElementById('editPreco').value),
+                estoque: parseInt(document.getElementById('editEstoque').value),
+                categoria: document.getElementById('editCategoria').value
+            };
+            
+            salvarProdutos();
+            fecharModalEditar();
+            mostrarProdutos();
+            mostrarMensagem('✅ Produto atualizado com sucesso!', 'sucesso');
+        }
+
+        function deletarProduto(id) {
+            if (confirm(`Tem certeza que deseja deletar o produto "${produtos[id].titulo}"?`)) {
+                delete produtos[id];
+                salvarProdutos();
+                mostrarProdutos();
+                mostrarMensagem('🗑️ Produto deletado!', 'sucesso');
+            }
+        }
+
+        function abrirModalAdicionar() {
+            document.getElementById('modalAdicionar').style.display = 'flex';
+        }
+
+        function fecharModalAdicionar() {
+            document.getElementById('modalAdicionar').style.display = 'none';
+        }
+
+        function salvarNovoProduto(event) {
+            event.preventDefault();
+            
+            const ids = Object.keys(produtos).map(Number);
+            const novoId = ids.length > 0 ? Math.max(...ids) + 1 : 1;
+            
+            produtos[novoId] = {
+                titulo: document.getElementById('addTitulo').value,
+                descricao: document.getElementById('addDescricao').value,
+                preco: parseFloat(document.getElementById('addPreco').value),
+                estoque: parseInt(document.getElementById('addEstoque').value),
+                categoria: document.getElementById('addCategoria').value
+            };
+            
+            salvarProdutos();
+            fecharModalAdicionar();
+            document.getElementById('formAdicionar').reset();
+            mostrarProdutos();
+            mostrarMensagem('✅ Produto adicionado com sucesso!', 'sucesso');
+        }
+
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', () => {
+            verificarAuth();
+        });
+    </script>
+</body>
+</html> 
